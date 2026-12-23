@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horno Feroz, pizza a la leña</title>
+<meta name="description" content="Arma tu pizza en la mesa, ponle lo que quieras y mira cómo se hornea a la leña. Retiro en 20 minutos o reparto en Barrio El Molino.">
+<meta name="theme-color" content="#1E1A17">
+<meta property="og:title" content="Horno Feroz, pizza a la leña">
+<meta property="og:description" content="Abre la caja, arma tu pizza y mándala al horno.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/emblema-96.webp" type="image/webp">
+<link rel="preload" href="fonts/grenze-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/caja/cerrada.webp" as="image">
+<link rel="stylesheet" href="css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="saltar" href="#carta">Ir directo a la carta</a>
+
+<header class="tope">
+  <a class="marca" href="#mesa" aria-label="Horno Feroz, volver a la mesa"><img src="img/emblema-240.webp" width="240" height="240" alt=""></a>
+  <nav aria-label="Principal">
+    <a href="#carta">Carta</a>
+    <a href="#horno">El horno</a>
+    <a href="#local">Local y reparto</a>
+  </nav>
+  <div class="tope__fin">
+    <p class="estado" id="estado"></p>
+    <button class="sonido" id="sonido" type="button" aria-pressed="false" aria-label="Sonido del horno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5z"/><path class="onda" d="M15 9.2c1.6 1.6 1.6 4 0 5.6M17.6 6.6c3 3 3 7.8 0 10.8"/><path class="mudo" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- La mesa: caja, ingredientes, horno y pedido ocurren en el mismo lugar -->
+<section class="mesa" id="mesa" data-fase="cerrada" aria-label="Arma tu pizza">
+  <div class="piedra" aria-hidden="true"></div>
+  <div class="utileria" aria-hidden="true">
+    <img class="u u--pano" src="img/mesa/pano.webp" width="1100" height="1100" alt="">
+    <img class="u u--tomates" src="img/mesa/tomates.webp" width="660" height="660" alt="">
+    <img class="u u--ajies" src="img/mesa/ajies.webp" width="572" height="572" alt="">
+    <img class="u u--ramita" src="img/mesa/ramita.webp" width="440" height="440" alt="">
+  </div>
+  <div class="caja" id="caja" aria-hidden="true"><img id="bandeja" src="img/caja/bandeja.webp" width="1480" height="1720" alt=""></div>
+  <div class="fuego" id="fuego" aria-hidden="true"><video id="video" muted loop playsinline preload="none"></video><i></i></div>
+  <canvas class="capa" id="pizza" role="img" aria-label="Tu pizza"></canvas>
+  <canvas class="capa" id="vapor" aria-hidden="true"></canvas>
+  <canvas class="capa" id="tapa" aria-hidden="true"></canvas>
+  <button class="cerrada" id="cerrada" type="button" aria-label="Abrir la caja"><img src="img/caja/cerrada.webp" width="1800" height="1800" alt="Caja de Horno Feroz: el emblema al centro y llamas rojas que entran por los cuatro lados" fetchpriority="high"></button>
+
+  <div class="portada" id="portada">
+    <h1>Arma tu pizza. El fuego lo ponemos nosotros.</h1>
+    <button class="boton" id="abrir" type="button">Abrir la caja</button>
+  </div>
+  <dl class="datos" id="datos">
+    <div><dt>Retiro en el local</dt><dd>20 minutos</dd></div>
+    <div><dt>Reparto hasta 5 km</dt><dd>$2.200</dd></div>
+    <div><dt>Martes a domingo</dt><dd>13:00 a 23:30</dd></div>
+  </dl>
+
+  <div class="potes" id="potes" role="group" aria-label="Ingredientes"></div>
+
+  <form class="comanda" id="comanda" aria-label="Tu pedido">
+    <div class="comanda__papel">
+      <button class="comanda__asa" id="asa" type="button" aria-expanded="false" aria-controls="hoja"><span>Ver comanda</span></button>
+      <div class="comanda__hoja" id="hoja">
+        <header><img src="img/emblema-240.webp" width="240" height="240" alt=""><p>Comanda <b>N.º 0845</b></p></header>
+        <p class="comanda__nombre"><span>Pizza</span><em id="nombre">a mi gusto</em></p>
+        <fieldset class="tics"><legend>Base</legend>
+          <label><input type="radio" name="base" value="roja" checked><i></i>Salsa San Marzano</label>
+          <label><input type="radio" name="base" value="blanca"><i></i>Crema blanca</label>
+        </fieldset>
+        <ul class="renglones" id="renglones"></ul>
+        <fieldset class="tics"><legend>Entrega</legend>
+          <label><input type="radio" name="entrega" value="retiro" checked><i></i>Retiro en 20 min</label>
+          <label><input type="radio" name="entrega" value="reparto"><i></i>Reparto, $2.200</label>
+        </fieldset>
+      </div>
+      <p class="comanda__total"><span>Total</span><output id="total">$7.200</output></p>
+    </div>
+    <button class="boton boton--rojo" id="hornear" type="button">Mandar al horno</button>
+  </form>
+
+  <div class="coccion" id="coccion" aria-hidden="true"><p id="grados">450 °C</p><p id="reloj"><b>90</b> segundos</p></div>
+
+  <div class="salida" id="salida" hidden>
+    <h2 id="salidaTitulo" tabindex="-1">Recién salida.</h2>
+    <p id="salidaTexto"></p>
+    <div class="salida__botones"><button class="boton boton--rojo" id="cerrar" type="button">Cerrar la caja</button><button class="enlace" id="otra" type="button">Armar otra</button></div>
+  </div>
+  <p class="oculto" id="aviso" role="status"></p>
+</section>
+
+<section class="carta" id="carta" aria-label="Carta"><div class="carta__fijo" id="cartaFijo"></div></section>
+
+<section class="horno" id="horno" aria-labelledby="hornoT">
+  <video id="video2" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="horno__texto">
+    <h2 id="hornoT">Leña de espino, piedra a 450 grados y noventa segundos.</h2>
+    <p>Más rato y sería pan. Por eso el borde sale inflado, con manchas negras que son sabor y no descuido, y el centro queda blando para doblarlo con la mano.</p>
+  </div>
+</section>
+
+<section class="local" id="local" aria-labelledby="localT">
+  <div class="local__dir">
+    <h2 id="localT">Calle Las Encinas&nbsp;845, Local&nbsp;2</h2>
+    <p>Barrio El Molino</p>
+  </div>
+  <div class="zona" id="zona"></div>
+  <div class="local__datos">
+    <div><h3>Horario</h3><ul class="semana" id="semana"></ul></div>
+    <div><h3>Entrega</h3><p>Retiro en el local en 20 minutos. Reparto en un radio de 5 km por $2.200.</p></div>
+    <div><h3>Contacto</h3><ul class="contacto"><li>+56 9 7318 4420</li><li>pedidos@hornoferoz.cl</li><li>@hornoferoz.cl</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <img src="img/emblema.webp" width="1024" height="1024" alt="Horno Feroz, pizza a la leña" loading="lazy">
+  <p>Horno Feroz es una marca ficticia. El sitio es un proyecto conceptual de <a href="https://impulsestudio.cl">Impulse Studio</a>.</p>
+</footer>
+
+<dialog class="mensaje" id="mensaje" aria-labelledby="mensajeT">
+  <h2 id="mensajeT">Así llega el pedido</h2>
+  <div class="burbuja" id="burbuja"></div>
+  <p>Es una página de muestra: aquí termina el recorrido y no se envía nada. En una tienda real, este mensaje se abre listo en WhatsApp.</p>
+  <form method="dialog"><button class="boton boton--rojo">Volver a la mesa</button></form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
